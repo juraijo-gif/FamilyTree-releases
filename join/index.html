@@ -31,10 +31,9 @@
   <p id="msg">Tap the button to open the invite in the Family Tree app. You don't need to sign in.</p>
   <a class="btn primary" id="open" href="#">Open in Family Tree app</a>
   <button class="secondary" id="copy">Copy invite link</button>
-  <p class="small">If the app doesn't open: install it, then open the app, tap the families button &rarr; Add a family &rarr; Join with an invite, and paste the link.</p>
-  <div class="stores">
-    Get the app: <a href="https://play.google.com/store/apps/details?id=com.juraij.family_tree">Google Play</a> &middot; App Store (coming soon)
-  </div>
+  <p class="small">Don't have the app yet? Tap a store button below. The invite is copied for you, and the app finds it when you open it after installing.</p>
+  <a class="btn secondary store" href="https://play.google.com/store/apps/details?id=com.juraij.family_tree">Get it on Google Play</a>
+  <a class="btn secondary store" href="https://apps.apple.com/search?term=Family%20Tree%20Chart%20%26%20Book">Get it on the App Store</a>
 </div>
 <script>
   var code = (location.hash || '').replace(/^#/, '');
@@ -54,6 +53,15 @@
   }
   if (name) document.getElementById('fam').textContent = name;
   document.getElementById('open').href = 'familytree://join#' + code;
+  // Store buttons copy the invite first, so the app can find it after installing.
+  Array.prototype.forEach.call(document.querySelectorAll('a.store'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (!navigator.clipboard) return;
+      e.preventDefault();
+      var go = function () { location.href = a.href; };
+      navigator.clipboard.writeText(location.href).then(go, go);
+    });
+  });
   document.getElementById('copy').onclick = function () {
     var t = location.href;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
