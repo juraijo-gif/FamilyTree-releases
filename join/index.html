@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a family - Family Tree</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --g:#2E7D32; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:linear-gradient(160deg,#eef7ee,#f7f3ea); color:#1d2b1f; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { background:#fff; border-radius:24px; box-shadow:0 10px 40px rgba(0,0,0,.08); max-width:420px; width:100%; padding:32px 24px; text-align:center; }
+  img { width:84px; height:84px; border-radius:20px; }
+  h1 { font-size:22px; margin:16px 0 4px; }
+  .fam { font-size:26px; font-weight:700; color:var(--g); margin:4px 0 16px; word-break:break-word; }
+  p { color:#4a5a4d; line-height:1.5; margin:8px 0; }
+  a.btn, button { display:block; width:100%; padding:15px; border-radius:14px; font-size:17px; font-weight:600; text-decoration:none; border:0; margin:10px 0; cursor:pointer; }
+  .primary { background:var(--g); color:#fff; }
+  .secondary { background:#e8f1e8; color:var(--g); }
+  .stores { margin-top:18px; font-size:15px; }
+  .stores a { color:var(--g); font-weight:600; }
+  .small { font-size:13px; color:#7a857c; margin-top:18px; }
+  .bad { color:#b3261e; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="../app/icons/Icon-192.png" alt="">
+  <h1 id="title">You're invited to join</h1>
+  <div class="fam" id="fam">a family tree</div>
+  <p id="msg">Tap the button to open the invite in the Family Tree app. You don't need to sign in.</p>
+  <a class="btn primary" id="open" href="#">Open in Family Tree app</a>
+  <button class="secondary" id="copy">Copy invite link</button>
+  <p class="small">If the app doesn't open: install it, then open the app, tap the families button &rarr; Add a family &rarr; Join with an invite, and paste the link.</p>
+  <div class="stores">
+    Get the app: <a href="https://play.google.com/store/apps/details?id=com.juraij.family_tree">Google Play</a> &middot; App Store (coming soon)
+  </div>
+</div>
+<script>
+  var code = (location.hash || '').replace(/^#/, '');
+  var name = '';
+  try {
+    var b = code.replace(/-/g, '+').replace(/_/g, '/');
+    while (b.length % 4) b += '=';
+    var j = JSON.parse(decodeURIComponent(escape(atob(b))));
+    name = j.n || '';
+    if (!j.f || !j.k) throw 0;
+  } catch (e) {
+    document.getElementById('title').textContent = 'This invite link is not complete';
+    document.getElementById('title').className = 'bad';
+    document.getElementById('msg').textContent = 'Ask the admin to send the invite link again, and open the whole link.';
+    document.getElementById('open').style.display = 'none';
+    document.getElementById('copy').style.display = 'none';
+  }
+  if (name) document.getElementById('fam').textContent = name;
+  document.getElementById('open').href = 'familytree://join#' + code;
+  document.getElementById('copy').onclick = function () {
+    var t = location.href;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      document.getElementById('copy').textContent = 'Copied - now paste it in the app';
+    }, function () { prompt('Copy this link:', t); });
+  };
+</script>
+</body>
+</html>
