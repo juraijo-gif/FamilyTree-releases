@@ -1,6 +1,6 @@
 // Keeps the Family Tree web app working offline. Every file of the app is
 // saved on the phone at install; fonts are saved the first time they load.
-const VERSION = '86';
+const VERSION = '91';
 const CACHE = 'family-tree-' + VERSION;
 const FILES = ["./", ".last_build_id", "assets/AssetManifest.bin", "assets/AssetManifest.bin.json", "assets/FontManifest.json", "assets/NOTICES", "assets/assets/fonts/NotoSansMalayalam.ttf", "assets/assets/update_form.html", "assets/assets/viewer.html", "assets/assets/world_land.geojson", "assets/fonts/MaterialIcons-Regular.otf", "assets/fonts/fallback/Roboto-Regular.ttf", "assets/shaders/ink_sparkle.frag", "assets/shaders/stretch_effect.frag", "canvaskit/canvaskit.js", "canvaskit/canvaskit.wasm", "favicon.png", "flutter.js", "flutter_bootstrap.js", "icons/Icon-192.png", "icons/Icon-512.png", "icons/Icon-maskable-192.png", "icons/Icon-maskable-512.png", "icons/apple-touch-icon.png", "index.html", "main.dart.js", "manifest.json", "sqflite_sw.js", "sqlite3.wasm", "version.json"];
 
